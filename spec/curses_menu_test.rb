@@ -34,7 +34,7 @@ module CursesMenuTest
         end
       end
       window.setpos old_y, old_x
-      # Build the map of colors per color pair acutally registered
+      # Build the map of colors per color pair actually registered
       colors_left_shift = Curses::A_COLOR.to_s(2).match(/^1+(0+)$/)[1].size
       color_pairs = CursesMenu.constants.select { |const| const.to_s.start_with?('COLORS_') }.to_h do |const|
         color_pair = CursesMenu.const_get(const)
@@ -111,7 +111,7 @@ module CursesMenuTest
     # * *expectation* (String): The expected line
     # * *color* (Symbol): The expected color pair name
     def assert_colored_line(line_idx, expectation, color)
-      colored_line = @screenshot[line_idx][0..expectation.size - 1].map do |char_info|
+      colored_line = @screenshot[line_idx][0..(expectation.size - 1)].map do |char_info|
         [char_info[:char], char_info[:color]]
       end
       expected_colored_line = expectation.each_char.map do |chr|
